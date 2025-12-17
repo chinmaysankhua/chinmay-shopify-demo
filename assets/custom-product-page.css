@@ -1,0 +1,467 @@
+.custom-product-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  .product-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+  
+  /* ========== GALLERY ========== */
+  .product-gallery {
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+  }
+  
+  .main-image-container {
+    position: relative;
+    background: #f5f5f5;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  
+  .main-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  .gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+  }
+  
+  .gallery-nav:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transform: translateY(-50%) scale(1.05);
+  }
+  
+  .gallery-nav.prev {
+    left: 20px;
+  }
+  
+  .gallery-nav.next {
+    right: 20px;
+  }
+  
+  .gallery-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ddd;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .indicator.active {
+    background: #333;
+    width: 24px;
+    border-radius: 4px;
+  }
+  
+  .thumbnail-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  
+  .thumbnail {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  
+  .thumbnail:hover,
+  .thumbnail.active {
+    border-color: #333;
+  }
+  
+  /* ========== PRODUCT DETAILS ========== */
+  .product-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    color: #1a1a1a;
+  }
+  
+  .product-rating {
+    margin-bottom: 16px;
+  }
+  
+  .stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .star {
+    color: #ffa500;
+    font-size: 18px;
+  }
+  
+  .rating-text {
+    margin-left: 8px;
+    color: #666;
+    font-size: 14px;
+  }
+  
+  .product-description {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  
+  /* ========== PURCHASE OPTIONS ========== */
+  .purchase-options {
+    margin-top: 24px;
+  }
+  
+  .recommended-badge {
+    background: linear-gradient(90deg, #c8a882 0%, #d4b896 100%);
+    color: white;
+    padding: 12px;
+    text-align: center;
+    border-radius: 8px 8px 0 0;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  
+  .option-card {
+    border: 2px solid #e5e5e5;
+    border-radius: 0 0 8px 8px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  
+  .option-card:has(input[type="radio"]:checked) {
+    border-color: #c8a882;
+    box-shadow: 0 4px 12px rgba(200, 168, 130, 0.15);
+  }
+  
+  .option-header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    cursor: pointer;
+    background: white;
+    transition: background 0.2s;
+  }
+  
+  .option-header:hover {
+    background: #fafafa;
+  }
+  
+  .option-header input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 16px;
+    cursor: pointer;
+    accent-color: #c8a882;
+  }
+  
+  .option-info {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .option-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  
+  .pricing {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .current-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  
+  .original-price {
+    font-size: 16px;
+    color: #999;
+    text-decoration: line-through;
+  }
+  
+  .option-content {
+    padding: 0 20px 20px 20px;
+    border-top: 1px solid #f0f0f0;
+  }
+  
+  /* ========== FLAVOR SELECTOR ========== */
+  .flavor-selector {
+    margin-top: 20px;
+  }
+  
+  .flavor-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #333;
+  }
+  
+  .flavor-label::after {
+    content: "*";
+    color: #c8a882;
+    margin-left: 4px;
+  }
+  
+  .flavor-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  
+  .flavor-option {
+    position: relative;
+    border: 2px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .flavor-option:hover {
+    border-color: #c8a882;
+  }
+  
+  .flavor-option.active {
+    border-color: #c8a882;
+    background: #fef9f3;
+  }
+  
+  .flavor-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+  }
+  
+  .flavor-option img {
+    width: 60px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 8px;
+  }
+  
+  .flavor-name {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 4px;
+  }
+  
+  .recommended-label {
+    background: #c8a882;
+    color: white;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  
+  /* ========== WHAT'S INCLUDED ========== */
+  .whats-included {
+    margin-top: 24px;
+  }
+  
+  .whats-included h4 {
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: #333;
+  }
+  
+  .included-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .included-box {
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  
+  .frequency {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 12px;
+  }
+  
+  .free-badge {
+    color: #c8a882;
+    font-weight: 600;
+  }
+  
+  .included-box img {
+    width: 60px;
+    height: auto;
+  }
+  
+  .free-bottles {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .free-bottles img {
+    width: 45px;
+  }
+  
+  .benefits-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .benefits-list li {
+    padding-left: 24px;
+    margin-bottom: 8px;
+    position: relative;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  .benefits-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4caf50;
+    font-weight: bold;
+  }
+  
+  /* ========== ADD TO CART ========== */
+  .add-to-cart-btn {
+    width: 100%;
+    background: #1a1a1a;
+    color: white;
+    border: none;
+    padding: 18px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: all 0.3s;
+  }
+  
+  .add-to-cart-btn:hover {
+    background: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  
+  .add-to-cart-btn:disabled {
+    background: #999;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 968px) {
+    .product-container {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  
+    .product-gallery {
+      position: relative;
+      top: 0;
+    }
+  
+    .thumbnail-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  
+    .flavor-options {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .custom-product-page {
+      padding: 20px 16px;
+    }
+  
+    .product-title {
+      font-size: 24px;
+    }
+  
+    .thumbnail-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  
+    .flavor-options {
+      grid-template-columns: 1fr;
+    }
+  
+    .included-items {
+      grid-template-columns: 1fr;
+    }
+  
+    .option-info {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+  
+    .gallery-nav {
+      width: 32px;
+      height: 32px;
+    }
+  
+    .gallery-nav.prev {
+      left: 10px;
+    }
+  
+    .gallery-nav.next {
+      right: 10px;
+    }
+  }
+  

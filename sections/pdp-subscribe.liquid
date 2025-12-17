@@ -1,0 +1,199 @@
+{% liquid
+  assign mf_double_handle = product.metafields.custom.double_product_handle.value
+  assign double_product = all_products[mf_double_handle]
+
+  assign money_format = shop.money_format
+%}
+
+<section class="pdp-sub" data-pdp-sub>
+  <div class="pdp-sub__grid">
+    <!-- Gallery -->
+    <div class="pdp-sub__media">
+      <div class="pdp-sub__main">
+        <img
+          id="PdpSubMainImg"
+          class="pdp-sub__main-img"
+          src="{{ product.featured_media | image_url: width: 1200 }}"
+          alt="{{ product.title | escape }}"
+          loading="eager"
+        >
+
+        <button type="button" class="pdp-sub__nav pdp-sub__nav--prev" aria-label="Prev">‹</button>
+        <button type="button" class="pdp-sub__nav pdp-sub__nav--next" aria-label="Next">›</button>
+
+        <div class="pdp-sub__dots" id="PdpSubDots">
+          {% for image in product.images limit: 5 %}
+            <button type="button" class="pdp-sub__dot {% if forloop.first %}is-active{% endif %}" data-index="{{ forloop.index0 }}"></button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="pdp-sub__thumbs" id="PdpSubThumbs">
+        {% for image in product.images %}
+          <button type="button" class="pdp-sub__thumb {% if forloop.first %}is-active{% endif %}" data-index="{{ forloop.index0 }}">
+            <img src="{{ image | image_url: width: 160 }}" alt="" loading="lazy">
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="pdp-sub__info">
+      <h1 class="pdp-sub__title">{{ product.title }}</h1>
+
+      <div class="pdp-sub__rating">
+        <span class="pdp-sub__stars">★★★★★</span>
+        <span class="pdp-sub__rating-text">4.6 (2,000+ reviews)</span>
+      </div>
+
+      <div class="pdp-sub__desc rte">
+        {{ product.description }}
+      </div>
+
+      <div class="pdp-sub__card">
+        <div class="pdp-sub__head">Recommended</div>
+
+        <!-- SINGLE -->
+        <div class="pdp-sub__option">
+          <label class="pdp-sub__row">
+            <input class="pdp-sub__radio" type="radio" name="pdp_mode" value="single" checked>
+            <span class="pdp-sub__row-title">Single Drink Subscription</span>
+            <span class="pdp-sub__row-prices">
+              <span class="pdp-sub__price" data-price="single"></span>
+              <span class="pdp-sub__compare" data-compare="single"></span>
+            </span>
+          </label>
+
+          <div class="pdp-sub__body" data-body="single">
+            <div class="pdp-sub__label">Choose Flavor</div>
+
+            <div class="pdp-sub__swatches" data-swatches="single">
+              {% for v in product.variants %}
+                {% if v.available %}
+                  {% assign img = v.featured_media.preview_image | default: product.images[forloop.index0] %}
+                  <label class="pdp-sub__swatch {% if forloop.first %}is-active{% endif %}">
+                    <input type="radio" name="single_variant" value="{{ v.id }}" {% if forloop.first %}checked{% endif %}>
+                    <span class="pdp-sub__swatch-img">
+                      {% if img %}<img src="{{ img | image_url: width: 140 }}" alt="{{ v.title | escape }}" loading="lazy">{% endif %}
+                    </span>
+                    <span class="pdp-sub__swatch-name">{{ v.title }}</span>
+                    {% if forloop.first %}<span class="pdp-sub__tag">Best-seller</span>{% endif %}
+                  </label>
+                {% endif %}
+              {% endfor %}
+            </div>
+
+            <div class="pdp-sub__included">
+              <div class="pdp-sub__label">What’s Included:</div>
+
+              <div class="pdp-sub__boxes">
+                <div class="pdp-sub__box">
+                  <div class="pdp-sub__box-title">
+                    {{ product.metafields.custom.frequency_single.value | default: 'Every 30 Days' }}
+                  </div>
+                  {% if product.images[1] %}
+                    <img src="{{ product.images[1] | image_url: width: 120 }}" alt="" loading="lazy">
+                  {% endif %}
+                </div>
+
+                <div class="pdp-sub__box">
+                  <div class="pdp-sub__box-title">One Time <span class="pdp-sub__free">(Free)</span></div>
+                  <div class="pdp-sub__box-row">
+                    {% for i in (0..2) %}
+                      {% if product.images[i] %}
+                        <img src="{{ product.images[i] | image_url: width: 110 }}" alt="" loading="lazy">
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+
+              <div class="pdp-sub__benefits rte" data-benefits="single">
+                {{ product.metafields.custom.benefits_single | metafield_tag }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOUBLE -->
+        <div class="pdp-sub__option">
+          <label class="pdp-sub__row">
+            <input class="pdp-sub__radio" type="radio" name="pdp_mode" value="double" {% unless double_product %}disabled{% endunless %}>
+            <span class="pdp-sub__row-title">Double Drink Subscription</span>
+            <span class="pdp-sub__row-prices">
+              <span class="pdp-sub__price" data-price="double"></span>
+              <span class="pdp-sub__compare" data-compare="double"></span>
+            </span>
+          </label>
+
+          <div class="pdp-sub__body is-hidden" data-body="double">
+            {% if double_product %}
+              <div class="pdp-sub__label">Choose Flavor 1</div>
+              <div class="pdp-sub__pills" data-double-opt="1"></div>
+
+              <div class="pdp-sub__label">Choose Flavor 2</div>
+              <div class="pdp-sub__pills" data-double-opt="2"></div>
+
+              <div class="pdp-sub__included">
+                <div class="pdp-sub__label">What’s Included:</div>
+
+                <div class="pdp-sub__boxes">
+                  <div class="pdp-sub__box">
+                    <div class="pdp-sub__box-title">
+                      {{ product.metafields.custom.frequency_double.value | default: 'Every 30 Days' }}
+                    </div>
+                    {% if double_product.images[1] %}
+                      <img src="{{ double_product.images[1] | image_url: width: 120 }}" alt="" loading="lazy">
+                    {% endif %}
+                  </div>
+
+                  <div class="pdp-sub__box">
+                    <div class="pdp-sub__box-title">One Time <span class="pdp-sub__free">(Free)</span></div>
+                    <div class="pdp-sub__box-row">
+                      {% for i in (0..2) %}
+                        {% if double_product.images[i] %}
+                          <img src="{{ double_product.images[i] | image_url: width: 110 }}" alt="" loading="lazy">
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pdp-sub__benefits rte" data-benefits="double">
+                  {{ product.metafields.custom.benefits_double | metafield_tag }}
+                </div>
+              </div>
+            {% else %}
+              <div class="pdp-sub__note">
+                Set metafield <code>custom.double_product_handle</code> on this product to the handle of the Double Drink product.
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+
+      <button class="pdp-sub__atc" id="PdpSubATC" type="button">Add to Cart</button>
+
+      <script type="application/json" id="PdpSubSingleJson">{{ product | json }}</script>
+      {% if double_product %}
+        <script type="application/json" id="PdpSubDoubleJson">{{ double_product | json }}</script>
+      {% endif %}
+
+      <script>
+        window.PDP_SUB_MONEY_FORMAT = {{ money_format | json }};
+      </script>
+    </div>
+  </div>
+</section>
+
+{{ 'pdp-subscribe.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'pdp-subscribe.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "PDP Subscribe (Custom)",
+  "settings": [],
+  "presets": [{ "name": "PDP Subscribe (Custom)" }]
+}
+{% endschema %}

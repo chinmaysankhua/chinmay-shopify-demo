@@ -1,0 +1,270 @@
+{{ 'custom-product-page.css' | asset_url | stylesheet_tag }}
+
+<div class="custom-product-page" data-product-id="{{ product.id }}">
+  <div class="product-container">
+    <!-- Left Side: Image Gallery -->
+    <div class="product-gallery">
+      <div class="main-image-container">
+        <img 
+          id="main-product-image" 
+          src="{{ product.featured_image | img_url: 'master' }}" 
+          alt="{{ product.title }}"
+          class="main-image"
+        >
+        <button class="gallery-nav prev" aria-label="Previous image">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+        <button class="gallery-nav next" aria-label="Next image">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="gallery-indicators">
+        {% for image in product.images limit: 4 %}
+          <span class="indicator {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}"></span>
+        {% endfor %}
+      </div>
+
+      <div class="thumbnail-grid">
+        {% for image in product.images %}
+          <img 
+            src="{{ image | img_url: '150x150' }}" 
+            alt="{{ product.title }}"
+            class="thumbnail {% if forloop.first %}active{% endif %}"
+            data-image-url="{{ image | img_url: 'master' }}"
+            data-index="{{ forloop.index0 }}"
+          >
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Right Side: Product Details -->
+    <div class="product-details">
+      <h1 class="product-title">{{ product.title }}</h1>
+      
+      <div class="product-rating">
+        <div class="stars">
+          {% for i in (1..5) %}
+            <span class="star">★</span>
+          {% endfor %}
+          <span class="rating-text">4.8 (2,000+ reviews)</span>
+        </div>
+      </div>
+
+      <div class="product-description">
+        {{ product.description }}
+      </div>
+
+      <!-- Purchase Options -->
+      <div class="purchase-options">
+        <div class="recommended-badge">Recommended</div>
+
+        <!-- Single Drink Subscription -->
+        <div class="option-card">
+          <label class="option-header">
+            <input 
+              type="radio" 
+              name="purchase-type" 
+              value="single" 
+              checked
+              data-base-price="{{ product.variants.first.price | divided_by: 100.0 }}"
+            >
+            <div class="option-info">
+              <span class="option-title">Single Drink Subscription</span>
+              <div class="pricing">
+                <span class="current-price" data-price-display="single">$6.00</span>
+                <span class="original-price">$10</span>
+              </div>
+            </div>
+          </label>
+
+          <div class="option-content single-content">
+            <div class="flavor-selector">
+              <label class="flavor-label">Choose Flavor</label>
+              <div class="flavor-options" data-selector="single">
+                {% assign flavor_index = 0 %}
+                {% for variant in product.variants limit: 3 %}
+                  <label class="flavor-option {% if forloop.first %}active{% endif %}">
+                    <input 
+                      type="radio" 
+                      name="flavor-single" 
+                      value="{{ variant.id }}"
+                      data-variant-id="{{ variant.id }}"
+                      data-variant-title="{{ variant.title }}"
+                      data-image-index="{{ flavor_index }}"
+                      {% if forloop.first %}checked{% endif %}
+                    >
+                    <img src="{{ product.images[flavor_index] | img_url: '100x100' }}" alt="{{ variant.title }}">
+                    <span class="flavor-name">{{ variant.title }}</span>
+                    {% if forloop.first %}
+                      <span class="recommended-label">Recommended</span>
+                    {% endif %}
+                  </label>
+                  {% assign flavor_index = flavor_index | plus: 1 %}
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="whats-included">
+              <h4>What's Included:</h4>
+              <div class="included-items">
+                <div class="included-box">
+                  <span class="frequency">Every 30 Days</span>
+                  <img src="{{ product.images[0] | img_url: '80x80' }}" alt="Bottle">
+                </div>
+                <div class="included-box free">
+                  <span class="frequency">One Time <span class="free-badge">(Free)</span></span>
+                  <div class="free-bottles">
+                    <img src="{{ product.images[0] | img_url: '60x60' }}" alt="Bottle">
+                    <img src="{{ product.images[1] | img_url: '60x60' }}" alt="Bottle">
+                    <img src="{{ product.images[2] | img_url: '60x60' }}" alt="Bottle">
+                  </div>
+                </div>
+              </div>
+
+              <ul class="benefits-list">
+                {% if product.metafields.custom.single_subscription_benefits %}
+                  {{ product.metafields.custom.single_subscription_benefits }}
+                {% else %}
+                  <li>Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit.</li>
+                  <li>Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit.</li>
+                  <li>Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit.</li>
+                  <li>Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit.</li>
+                  <li>Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit.</li>
+                {% endif %}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Double Drink Subscription -->
+        <div class="option-card">
+          <label class="option-header">
+            <input 
+              type="radio" 
+              name="purchase-type" 
+              value="double"
+              data-base-price="{{ product.variants.first.price | divided_by: 100.0 | times: 2 }}"
+            >
+            <div class="option-info">
+              <span class="option-title">Double Drink Subscription</span>
+              <div class="pricing">
+                <span class="current-price" data-price-display="double">$12.00</span>
+                <span class="original-price">$20</span>
+              </div>
+            </div>
+          </label>
+
+          <div class="option-content double-content" style="display: none;">
+            <div class="flavor-selector">
+              <label class="flavor-label">Choose Flavor 1</label>
+              <div class="flavor-options" data-selector="double-1">
+                {% assign flavor_index = 0 %}
+                {% for variant in product.variants limit: 3 %}
+                  <label class="flavor-option {% if forloop.first %}active{% endif %}">
+                    <input 
+                      type="radio" 
+                      name="flavor-double-1" 
+                      value="{{ variant.id }}"
+                      data-variant-id="{{ variant.id }}"
+                      data-variant-title="{{ variant.title }}"
+                      data-image-index="{{ flavor_index }}"
+                      {% if forloop.first %}checked{% endif %}
+                    >
+                    <img src="{{ product.images[flavor_index] | img_url: '100x100' }}" alt="{{ variant.title }}">
+                    <span class="flavor-name">{{ variant.title }}</span>
+                    {% if forloop.first %}
+                      <span class="recommended-label">Recommended</span>
+                    {% endif %}
+                  </label>
+                  {% assign flavor_index = flavor_index | plus: 1 %}
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="flavor-selector">
+              <label class="flavor-label">Choose Flavor 2</label>
+              <div class="flavor-options" data-selector="double-2">
+                {% assign flavor_index = 0 %}
+                {% for variant in product.variants limit: 3 %}
+                  <label class="flavor-option {% if forloop.first %}active{% endif %}">
+                    <input 
+                      type="radio" 
+                      name="flavor-double-2" 
+                      value="{{ variant.id }}"
+                      data-variant-id="{{ variant.id }}"
+                      data-variant-title="{{ variant.title }}"
+                      data-image-index="{{ flavor_index }}"
+                      {% if forloop.first %}checked{% endif %}
+                    >
+                    <img src="{{ product.images[flavor_index] | img_url: '100x100' }}" alt="{{ variant.title }}">
+                    <span class="flavor-name">{{ variant.title }}</span>
+                    {% if forloop.first %}
+                      <span class="recommended-label">Recommended</span>
+                    {% endif %}
+                  </label>
+                  {% assign flavor_index = flavor_index | plus: 1 %}
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="whats-included">
+              <h4>What's Included:</h4>
+              <div class="included-items">
+                <div class="included-box">
+                  <span class="frequency">Every 30 Days</span>
+                  <img src="{{ product.images[0] | img_url: '80x80' }}" alt="Bottle">
+                </div>
+                <div class="included-box free">
+                  <span class="frequency">One Time <span class="free-badge">(Free)</span></span>
+                  <div class="free-bottles">
+                    <img src="{{ product.images[0] | img_url: '60x60' }}" alt="Bottle">
+                    <img src="{{ product.images[1] | img_url: '60x60' }}" alt="Bottle">
+                    <img src="{{ product.images[2] | img_url: '60x60' }}" alt="Bottle">
+                  </div>
+                </div>
+              </div>
+
+              <ul class="benefits-list">
+                {% if product.metafields.custom.double_subscription_benefits %}
+                  {{ product.metafields.custom.double_subscription_benefits }}
+                {% else %}
+                  <li>Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit.</li>
+                  <li>Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit.</li>
+                  <li>Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit.</li>
+                  <li>Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit.</li>
+                  <li>Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit.</li>
+                {% endif %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="add-to-cart-btn" id="add-to-cart">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.productData = {{ product | json }};
+  window.productVariants = {{ product.variants | json }};
+</script>
+<script src="{{ 'custom-product-page.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Custom Product Page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Custom Product Page"
+    }
+  ]
+}
+{% endschema %}

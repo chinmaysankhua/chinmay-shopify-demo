@@ -1,0 +1,207 @@
+<section class="cpdp" data-cpdp>
+  <div class="cpdp__grid">
+    <!-- Gallery -->
+    <div class="cpdp__gallery">
+      <div class="cpdp__main">
+        <img
+          id="CpdpMainImg"
+          class="cpdp__main-img"
+          src="{{ product.featured_media | image_url: width: 1200 }}"
+          alt="{{ product.title | escape }}"
+          loading="eager"
+        />
+
+        <button type="button" class="cpdp__nav cpdp__nav--prev" aria-label="Previous">‹</button>
+        <button type="button" class="cpdp__nav cpdp__nav--next" aria-label="Next">›</button>
+
+        <div class="cpdp__dots" id="CpdpDots">
+          {% for image in product.images limit: 5 %}
+            <button class="cpdp__dot {% if forloop.first %}is-active{% endif %}" data-index="{{ forloop.index0 }}" type="button"></button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="cpdp__thumbs" id="CpdpThumbs">
+        {% for image in product.images %}
+          <button class="cpdp__thumb {% if forloop.first %}is-active{% endif %}" type="button" data-index="{{ forloop.index0 }}">
+            <img src="{{ image | image_url: width: 160 }}" alt="" loading="lazy">
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Details -->
+    <div class="cpdp__info">
+      <h1 class="cpdp__title">{{ product.title }}</h1>
+
+      <div class="cpdp__rating">
+        <span class="cpdp__stars">★★★★★</span>
+        <span class="cpdp__rating-text">4.6 (2,000+ reviews)</span>
+      </div>
+
+      <div class="cpdp__desc rte">
+        {{ product.description }}
+      </div>
+
+      <div class="cpdp__card">
+        <div class="cpdp__head">Recommended</div>
+
+        <!-- SINGLE -->
+        <div class="cpdp__opt">
+          <label class="cpdp__row">
+            <input class="cpdp__radio" type="radio" name="cpdp_mode" value="single" checked>
+            <span class="cpdp__row-title">Single Drink Subscription</span>
+            <span class="cpdp__row-prices">
+              <span class="cpdp__price" data-ui-price="single"></span>
+              <span class="cpdp__compare" data-ui-compare="single"></span>
+            </span>
+          </label>
+
+          <div class="cpdp__body" data-body="single">
+            <div class="cpdp__label">Choose Flavor</div>
+
+            <div class="cpdp__swatches" data-swatches="single">
+              {% for v in product.variants %}
+                {% if v.available %}
+                  {% assign img = v.featured_media.preview_image | default: product.images[forloop.index0] %}
+                  <label class="cpdp__swatch {% if forloop.first %}is-active{% endif %}">
+                    <input type="radio" name="single_variant" value="{{ v.id }}" {% if forloop.first %}checked{% endif %}>
+                    <span class="cpdp__swatch-img">
+                      {% if img %}<img src="{{ img | image_url: width: 140 }}" alt="{{ v.title | escape }}" loading="lazy">{% endif %}
+                    </span>
+                    <span class="cpdp__swatch-name">{{ v.title }}</span>
+                    {% if forloop.first %}<span class="cpdp__tag">Best-seller</span>{% endif %}
+                  </label>
+                {% endif %}
+              {% endfor %}
+            </div>
+
+            <div class="cpdp__included">
+              <div class="cpdp__label">What’s Included:</div>
+
+              <div class="cpdp__boxes">
+                <div class="cpdp__box">
+                  <div class="cpdp__box-title">
+                    {{ product.metafields.custom.single_frequency.value | default: 'Every 30 Days' }}
+                  </div>
+                  {% if product.images[1] %}
+                    <img src="{{ product.images[1] | image_url: width: 120 }}" alt="" loading="lazy">
+                  {% endif %}
+                </div>
+
+                <div class="cpdp__box">
+                  <div class="cpdp__box-title">One Time <span class="cpdp__free">(Free)</span></div>
+                  <div class="cpdp__box-row">
+                    {% for i in (0..2) %}
+                      {% if product.images[i] %}
+                        <img src="{{ product.images[i] | image_url: width: 110 }}" alt="" loading="lazy">
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+
+              <div class="cpdp__benefits rte" data-benefits="single">
+                {{ product.metafields.custom.single_benefits | metafield_tag }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOUBLE -->
+        <div class="cpdp__opt">
+          <label class="cpdp__row">
+            <input class="cpdp__radio" type="radio" name="cpdp_mode" value="double">
+            <span class="cpdp__row-title">Double Drink Subscription</span>
+            <span class="cpdp__row-prices">
+              <span class="cpdp__price" data-ui-price="double"></span>
+              <span class="cpdp__compare" data-ui-compare="double"></span>
+            </span>
+          </label>
+
+          <div class="cpdp__body is-hidden" data-body="double">
+            <div class="cpdp__label">Choose Flavor 1</div>
+            <div class="cpdp__swatches" data-swatches="double-1">
+              {% for v in product.variants %}
+                {% if v.available %}
+                  {% assign img = v.featured_media.preview_image | default: product.images[forloop.index0] %}
+                  <label class="cpdp__swatch {% if forloop.first %}is-active{% endif %}">
+                    <input type="radio" name="double_1" value="{{ v.id }}" {% if forloop.first %}checked{% endif %}>
+                    <span class="cpdp__swatch-img">
+                      {% if img %}<img src="{{ img | image_url: width: 140 }}" alt="{{ v.title | escape }}" loading="lazy">{% endif %}
+                    </span>
+                    <span class="cpdp__swatch-name">{{ v.title }}</span>
+                    {% if forloop.first %}<span class="cpdp__tag">Best-seller</span>{% endif %}
+                  </label>
+                {% endif %}
+              {% endfor %}
+            </div>
+
+            <div class="cpdp__label">Choose Flavor 2</div>
+            <div class="cpdp__swatches" data-swatches="double-2">
+              {% for v in product.variants %}
+                {% if v.available %}
+                  {% assign img = v.featured_media.preview_image | default: product.images[forloop.index0] %}
+                  <label class="cpdp__swatch {% if forloop.first %}is-active{% endif %}">
+                    <input type="radio" name="double_2" value="{{ v.id }}" {% if forloop.first %}checked{% endif %}>
+                    <span class="cpdp__swatch-img">
+                      {% if img %}<img src="{{ img | image_url: width: 140 }}" alt="{{ v.title | escape }}" loading="lazy">{% endif %}
+                    </span>
+                    <span class="cpdp__swatch-name">{{ v.title }}</span>
+                    {% if forloop.first %}<span class="cpdp__tag">Best-seller</span>{% endif %}
+                  </label>
+                {% endif %}
+              {% endfor %}
+            </div>
+
+            <div class="cpdp__included">
+              <div class="cpdp__label">What’s Included:</div>
+
+              <div class="cpdp__boxes">
+                <div class="cpdp__box">
+                  <div class="cpdp__box-title">
+                    {{ product.metafields.custom.double_frequency.value | default: 'Every 30 Days' }}
+                  </div>
+                  {% if product.images[1] %}
+                    <img src="{{ product.images[1] | image_url: width: 120 }}" alt="" loading="lazy">
+                  {% endif %}
+                </div>
+
+                <div class="cpdp__box">
+                  <div class="cpdp__box-title">One Time <span class="cpdp__free">(Free)</span></div>
+                  <div class="cpdp__box-row">
+                    {% for i in (0..2) %}
+                      {% if product.images[i] %}
+                        <img src="{{ product.images[i] | image_url: width: 110 }}" alt="" loading="lazy">
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+
+              <div class="cpdp__benefits rte" data-benefits="double">
+                {{ product.metafields.custom.double_benefits | metafield_tag }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="cpdp__atc" id="CpdpATC" type="button">Add to Cart</button>
+
+      <script type="application/json" id="CpdpProductJson">{{ product | json }}</script>
+      <script>window.CPDP_MONEY_FORMAT = {{ shop.money_format | json }};</script>
+    </div>
+  </div>
+</section>
+
+{{ 'custom-product-page-v2.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custom-product-page-v2.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Custom Product Page v2",
+  "settings": [],
+  "presets": [{ "name": "Custom Product Page v2" }]
+}
+{% endschema %}
