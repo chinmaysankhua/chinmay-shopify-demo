@@ -102,15 +102,15 @@
         "padding_bottom": 28
       }
     },
-    "custom_product_page_wDkQ8X": {
-      "type": "custom-product-page",
-      "name": "Custom Product Page",
+    "custom_product_page2_hzHY9X": {
+      "type": "custom-product-page2",
+      "name": "Custom Product Page v2",
       "settings": {}
     }
   },
   "order": [
     "main",
     "related-products",
-    "custom_product_page_wDkQ8X"
+    "custom_product_page2_hzHY9X"
   ]
 }
