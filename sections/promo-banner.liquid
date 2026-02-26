@@ -1,0 +1,150 @@
+
+    
+    <style>
+      .promo-bar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        text-align: center;
+        padding: 12px 40px;
+        font-size: 14px;
+      }
+    
+      .promo-bar__inner {
+        position: relative;
+      }
+    
+      .promo-bar__close {
+        position: absolute;
+        right: 0;
+        top: 0;
+        cursor: pointer;
+        font-size: 18px;
+        line-height: 1;
+      }
+    </style>
+    
+    <div 
+      class="promo-bar" 
+      id="PromoBar-{{ section.id }}"
+      style="background: {{ section.settings.bg }}; color: {{ section.settings.text }};"
+    >
+      <div class="promo-bar__inner">
+        <span id="PromoMessage-{{ section.id }}"></span>
+        <span class="promo-bar__close" id="PromoClose-{{ section.id }}">✕</span>
+      </div>
+    </div>
+    
+    <script>
+        (function() {
+            const bar = document.getElementById("PromoBar-{{ section.id }}");
+            const messageEl = document.getElementById("PromoMessage-{{ section.id }}");
+            const closeBtn = document.getElementById("PromoClose-{{ section.id }}");
+        
+            if (!bar || !messageEl) return;
+        
+            const THRESHOLD = {{ section.settings.threshold | times: 100 }};
+            const STORAGE_KEY = "promoClosed";
+        
+            function formatMoney(cents) {
+                const rupees = cents / 100;
+        
+                return new Intl.NumberFormat('en-IN', {
+                    style: 'currency',
+                    currency: 'INR',
+                    maximumFractionDigits: 0
+                }).format(rupees);
+            }
+        
+            async function getCart() {
+                const res = await fetch('/cart.js');
+                return await res.json();
+            }
+        
+            async function updateBar() {
+                try {
+                    const cart = await getCart();
+                    const total = cart.total_price;
+                    const remaining = THRESHOLD - total;
+        
+                    if (remaining > 0) {
+                        messageEl.textContent = `You are ${formatMoney(remaining)} away from FREE Delivery!`;
+                    } else {
+                        messageEl.textContent = "{{ section.settings.success_text }}";
+                    }
+                } catch (e) {
+                    console.warn("Promo bar update failed", e);
+                }
+            }
+        
+            /* 🔥 CRITICAL FIX — Detect ALL cart AJAX updates */
+            const originalFetch = window.fetch;
+        
+            window.fetch = async function() {
+                const response = await originalFetch.apply(this, arguments);
+        
+                const url = arguments[0];
+        
+                if (typeof url === 'string' && (
+                    url.includes('/cart/add') ||
+                    url.includes('/cart/change') ||
+                    url.includes('/cart/update') ||
+                    url.includes('/cart/clear')
+                )) {
+                    setTimeout(updateBar, 300);
+                }
+        
+                return response;
+            };
+        
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    bar.style.display = "none";
+                    localStorage.setItem(STORAGE_KEY, "true");
+                });
+            }
+        
+            if (localStorage.getItem(STORAGE_KEY) === "true") {
+                bar.style.display = "none";
+            }
+        
+            updateBar();
+        })();
+        </script>
+
+{% schema %}
+    {
+      "name": "Free Shipping Promo Bar",
+      "settings": [
+        {
+          "type": "number",
+          "id": "threshold",
+          "label": "Free delivery threshold (₹)",
+          "default": 8300
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Background color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text",
+          "label": "Text color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "text",
+          "id": "success_text",
+          "label": "Success message",
+          "default": "Congratulations! You've unlocked FREE Delivery!"
+        }
+      ],
+      "presets": [
+        {
+          "name": "Free Shipping Promo Bar"
+        }
+      ]
+    }
+    {% endschema %}
